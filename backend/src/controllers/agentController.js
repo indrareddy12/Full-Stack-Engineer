@@ -10,15 +10,16 @@ async function getAllAgents(req, res, next) {
       success: true,
       data: result.rows
     });
-  } catch (err) {
+  } catch (err) { 
     next(err);
   }
 }
 
+
 /**
  * Create a new voice agent config
  */
-async function createAgent(req, res, next) {
+async function createAgent(req, res, next) { 
   try {
     const { name, voice_id, system_prompt, welcome_message } = req.body;
 

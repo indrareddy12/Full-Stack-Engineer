@@ -143,7 +143,38 @@ function customerNameFormat(name) {
   return name.trim().split(' ').map(n => n.charAt(0).toUpperCase() + n.slice(1).toLowerCase()).join(' ');
 }
 
+/**
+ * TwiML Webhook handler for Twilio outbound calls
+ */
+function handleTwiMLWebhook(req, res) {
+  const welcomeMessage = req.query.welcome || req.body?.welcome || 'Hello! Welcome to VoxAgent AI. This is an outbound automated voice call.';
+  const voice = req.query.voice || 'Polly.Aditi-Neural';
+
+  const safeMessage = welcomeMessage.replace(/[<>&'"]/g, (c) => {
+    switch (c) {
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '&': return '&amp;';
+      case '\'': return '&apos;';
+      case '"': return '&quot;';
+      default: return c;
+    }
+  });
+
+  const twiml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Say voice="${voice}">${safeMessage}</Say>
+    <Pause length="1"/>
+    <Say voice="${voice}">Thank you for experiencing VoxAgent AI Telephony. Good bye!</Say>
+</Response>`;
+
+  res.type('text/xml');
+  res.status(200).send(twiml);
+}
+
 module.exports = {
   getAllCalls,
-  triggerOutboundCall
+  triggerOutboundCall,
+  handleTwiMLWebhook
 };
+

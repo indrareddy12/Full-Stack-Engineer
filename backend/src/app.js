@@ -11,6 +11,16 @@ app.use(cors());
 // Parse incoming request JSON bodies
 app.use(express.json());
 
+// Root info route
+app.get('/', (req, res) => {
+  res.json({
+    message: 'VoxAgent AI Backend API Service 🎙️',
+    status: 'online',
+    frontendUrl: 'http://localhost:3000',
+    apiUrl: 'http://localhost:5000/api'
+  });
+});
+
 // Main application API Router prefix
 app.use('/api', apiRouter);
 
